@@ -1,0 +1,36 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>NetMonitor Enterprise</title>
+    
+    <!-- CSS Corporativo -->
+    <link rel="stylesheet" href="{% static 'main/css/estilo_corporativo.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
+    <!-- Favicon (Ícone da aba do navegador) -->
+    <link rel="icon" type="image/png" href="{% static 'main/css/img/logo.png' %}">
+</head>
+<body>
+
+    <!-- CABEÇALHO COM FLEXBOX -->
+    <header class="navbar-corporativa" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="{% static 'main/css/img/logo.png' %}" alt="Logo NetMonitor" style="height: 40px; width: auto;">
+            <h2 style="margin: 0;">NetMonitor - Painel de Controle</h2>
+        </div>
+
+        <nav style="display: flex; align-items: center;">
+            <a href="{% url 'painel_home' %}" style="color: white; margin-right: 15px; text-decoration: none;">Painel Geral</a>
+            <a href="{% url 'cadastrar_servidor' %}" style="background-color: #2ecc71; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: bold;">+ Cadastrar Ativo</a>
+        </nav>
+    </header>
+
+    <main class="container-principal">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+</body>
+</html>

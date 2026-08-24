@@ -1,0 +1,48 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+    <h3 style="border-bottom: 2px solid #003366; padding-bottom: 10px;">
+        Auditoria de Infraestrutura (NOC Teresina)
+    </h3>
+
+    <table class="tabela-dados">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nome do Ativo</th>
+                <th>Endereço IP</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for servidor in servidores %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td><strong>{{ servidor.nome }}</strong></td>
+                    <td>{{ servidor.ip }}</td>
+                    <td>
+                        {% if servidor.ativo %}
+                            <span class="status-online">Online</span>
+                        {% else %}
+                            <span class="status-offline">Offline</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'editar_servidor' servidor.id %}"
+                           style="background-color: #f0ad4e; color: white; padding: 4px 10px; border-radius: 4px; text-decoration: none;">
+                            ✏️ Editar
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" style="text-align: center;">
+                        Nenhum servidor cadastrado.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock content %}
