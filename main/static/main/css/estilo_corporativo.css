@@ -1,79 +1,25 @@
-/* main/static/main/css/estilo_corporativo.css */
-
-/* Reset básico e tipografia */
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #f4f6f9;
-    color: #333333;
-    margin: 0;
-    padding: 0;
+/* Classes de Alertas do Django Messages Framework */
+.alerta-individual {
+    border-left: 5px solid transparent;
 }
 
-/* Painel Mestre e Cabeçalho */
-.navbar-corporativa {
-    background-color: #003366; /* Azul Escuro Padrão */
-    color: #ffffff;
-    padding: 15px 30px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+/* Quando a mensagem for de sucesso (success) */
+.alerta-individual.success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #28a745;
 }
 
-.navbar-corporativa h2 {
-    margin: 0;
-    font-size: 1.5rem;
+/* Quando a mensagem for informativa (info) */
+.alerta-individual.info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border-color: #17a2b8;
 }
 
-/* Área central de conteúdo */
-.container-principal {
-    max-width: 1000px;
-    margin: 40px auto;
-    background-color: #ffffff;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-}
-
-/* Estilização técnica de tabelas (Estilo Bootstrap) */
-.tabela-dados {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-.tabela-dados th, .tabela-dados td {
-    padding: 12px 15px;
-    border: 1px solid #dee2e6;
-    text-align: left;
-}
-
-.tabela-dados th {
-    background-color: #ecf0f1;
-    color: #2c3e50;
-    font-weight: bold;
-}
-
-/* Cores de Status e Alertas */
-.status-online {
-    background-color: #28a745;
-    color: white;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.9em;
-    font-weight: bold;
-}
-
-.status-offline {
-    background-color: #dc3545;
-    color: white;
-    padding: 4px 10px;
-    border-radius: 12px;
-    font-size: 0.9em;
-    font-weight: bold;
-}
-
-.form-input-padrao {
-     width: 100%; 
-     padding: 10px; 
-     margin-top: 5px;
-     border-radius: 4px; 
-     border: 1px solid #ccc; 
+/* Quando a mensagem for de erro (error) */
+.alerta-individual.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #dc3545;
 }

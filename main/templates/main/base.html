@@ -1,34 +1,37 @@
+<!-- main/templates/main/base.html -->
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <title>NetMonitor Enterprise</title>
-    
-    <!-- CSS Corporativo -->
     <link rel="stylesheet" href="{% static 'main/css/estilo_corporativo.css' %}">
-    <link rel="stylesheet" href="{% static 'main/css/bootstrap.min.css' %}">
-    <!-- Favicon (Ícone da aba do navegador) -->
-    <link rel="icon" type="image/png" href="{% static 'main/css/img/logo.png' %}">
 </head>
 <body>
 
-    <!-- CABEÇALHO COM FLEXBOX -->
-    <header class="navbar-corporativa" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 20px;">
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <img src="{% static 'main/css/img/logo.png' %}" alt="Logo NetMonitor" style="height: 40px; width: auto;">
-            <h2 style="margin: 0;">NetMonitor - Painel de Controle</h2>
-        </div>
-
-        <nav style="display: flex; align-items: center;">
+    <header class="navbar-corporativa" style="display: flex; justify-content: space-between; align-items: center; background-color: #003366; color: white; padding: 15px 30px;">
+        <h2>NetMonitor - Painel de Controle</h2>
+        <nav>
             <a href="{% url 'painel_home' %}" style="color: white; margin-right: 15px; text-decoration: none;">Painel Geral</a>
             <a href="{% url 'cadastrar_servidor' %}" style="background-color: #2ecc71; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: bold;">+ Cadastrar Ativo</a>
         </nav>
     </header>
 
-    <main class="container-principal">
+    <main class="container-principal" style="max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+
+        <!-- BLOCÃO DE EXIBIÇÃO DE MENSAGENS (MÁGICA DO DJANGO) -->
+        {% if messages %}
+            <div class="bloco-alertas" style="margin-bottom: 20px;">
+                {% for message in messages %}
+                    <div class="alerta-individual {{ message.tags }}" style="padding: 12px 20px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; font-size: 0.95rem;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         {% block content %}
+            <!-- O conteúdo das outras páginas entrará aqui -->
         {% endblock content %}
     </main>
 
