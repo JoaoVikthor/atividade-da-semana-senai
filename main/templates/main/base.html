@@ -1,39 +1,17 @@
-<!-- main/templates/main/base.html -->
-{% load static %}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>NetMonitor Enterprise</title>
-    <link rel="stylesheet" href="{% static 'main/css/estilo_corporativo.css' %}">
-</head>
-<body>
+<!-- Substitua o bloco header do base.html por este código integrado -->
+<header class="navbar-corporativa" style="display: flex; justify-content: space-between; align-items: center; background-color: #003366; color: white; padding: 15px 30px;">
+    <h2>NetMonitor NOC</h2>
 
-    <header class="navbar-corporativa" style="display: flex; justify-content: space-between; align-items: center; background-color: #003366; color: white; padding: 15px 30px;">
-        <h2>NetMonitor - Painel de Controle</h2>
-        <nav>
-            <a href="{% url 'painel_home' %}" style="color: white; margin-right: 15px; text-decoration: none;">Painel Geral</a>
-            <a href="{% url 'cadastrar_servidor' %}" style="background-color: #2ecc71; color: white; padding: 8px 15px; border-radius: 4px; text-decoration: none; font-weight: bold;">+ Cadastrar Ativo</a>
-        </nav>
-    </header>
+    {% if user.is_authenticated %}
+        <div style="display: flex; align-items: center;">
+            <span style="margin-right: 20px; font-size: 0.95rem;">Técnico Ativo: <strong>{{ user.username }}</strong> 🟢</span>
+            <nav style="display: flex; align-items: center;">
+                <a href="{% url 'painel_home' %}" style="color: white; margin-right: 15px; text-decoration: none;">Painel Geral</a>
+                <a href="{% url 'cadastrar_servidor' %}" style="background-color: #2ecc71; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; margin-right: 15px;">+ Cadastrar</a>
 
-    <main class="container-principal" style="max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-
-        <!-- BLOCÃO DE EXIBIÇÃO DE MENSAGENS (MÁGICA DO DJANGO) -->
-        {% if messages %}
-            <div class="bloco-alertas" style="margin-bottom: 20px;">
-                {% for message in messages %}
-                    <div class="alerta-individual {{ message.tags }}" style="padding: 12px 20px; border-radius: 4px; margin-bottom: 10px; font-weight: bold; font-size: 0.95rem;">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-
-        {% block content %}
-            <!-- O conteúdo das outras páginas entrará aqui -->
-        {% endblock content %}
-    </main>
-
-</body>
-</html>
+                <!-- Link para desconectar o usuário com segurança -->
+                <a href="{% url 'logout' %}" style="background-color: #e74c3c; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.9em;">Sair</a>
+            </nav>
+        </div>
+    {% endif %}
+</header>

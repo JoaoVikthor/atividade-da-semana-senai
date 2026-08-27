@@ -128,3 +128,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Adicione estas linhas exatamente no final do arquivo core/settings.py
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'painel_home'
+LOGOUT_REDIRECT_URL = 'login'

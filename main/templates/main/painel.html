@@ -45,4 +45,14 @@
             {% endfor %}
         </tbody>
     </table>
-{% endblock content %}
+{% endblock content %} 
+<!-- Trecho editado da tabela dentro de painel.html -->
+<td style="padding: 10px; border: 1px solid #bdc3c7;">
+    {% if user.is_staff %}
+        <!-- Apenas quem é da equipe de TI de nível administrador pode clicar para editar -->
+        <a href="{% url 'editar_servidor' servidor.pk %}" class="btn-editar" style="background-color: #f0ad4e; color: white; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.9em;">Editar Ativo</a>
+    {% else %}
+        <!-- Visitantes comuns apenas leem os dados -->
+        <span style="color: #7f8c8d; font-size: 0.9em;">Visualização Segura 🔒</span>
+    {% endif %}
+</td>
