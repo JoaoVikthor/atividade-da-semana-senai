@@ -1,4 +1,13 @@
-<!-- Substitua o bloco header do base.html por este código integrado -->
+<!-- main/templates/main/base.html -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetMonitor NOC</title>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f6f7; color: #2c3e50;">
+
 <header class="navbar-corporativa" style="display: flex; justify-content: space-between; align-items: center; background-color: #003366; color: white; padding: 15px 30px;">
     <h2>NetMonitor NOC</h2>
 
@@ -15,3 +24,10 @@
         </div>
     {% endif %}
 </header>
+
+<main style="padding: 30px; max-width: 1000px; margin: 0 auto;">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

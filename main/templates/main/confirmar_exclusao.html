@@ -1,0 +1,33 @@
+<!-- main/templates/main/confirmar_exclusao.html -->
+{% extends 'main/base.html' %}
+
+{% block content %}
+    <div style="max-width: 550px; margin: 40px auto; padding: 30px; border: 1px solid #f5c6cb; border-radius: 8px; background-color: #fdf3f4; border-top: 6px solid #d9534f;">
+
+        <h3 style="color: #d9534f; margin-top: 0;">ALERTA CRÍTICO: Confirmar Remoção de Ativo</h3>
+        <hr style="border: 0; border-top: 1px solid #f5c6cb; margin: 15px 0;">
+
+        <p style="font-size: 1.1em; line-height: 1.5;">
+            Tem certeza absoluta de que deseja remover definitivamente a máquina de monitoramento
+            <strong style="color: #c9302c;">{{ servidor.nome }}</strong>
+            com o Endereço IP {{ servidor.ip }}?
+        </p>
+
+        <div style="background-color: #f8d7da; color: #721c24; padding: 12px; border-radius: 4px; font-size: 0.9em; border-left: 4px solid #d9534f; margin-bottom: 25px;">
+            ⚠️ <strong>Aviso de Segurança:</strong> Esta ação é considerada destrutiva e deletará os dados de auditoria do banco sem possibilidade de recuperação.
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <button type="submit" style="background-color: #d9534f; color: white; padding: 12px 24px; border: none; border-radius: 4px; font-weight: bold; font-size: 1rem; cursor: pointer;">
+                Confirmar e Deletar Ativo
+            </button>
+
+            <a href="{% url 'painel_home' %}" style="margin-left: 20px; color: #555555; text-decoration: none; font-size: 0.95em;">
+                Desistir e Voltar ao Painel
+            </a>
+        </form>
+
+    </div>
+{% endblock content %}
